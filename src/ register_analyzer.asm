@@ -61,5 +61,15 @@ main:
     mov rax, [rbx + 32]
     mov [elem5_res], rax
 
+    ; part 3
+    mov rax, 25
+    sub rax, 25
+
+    mov ax, 3
+    sub ax, 5
+
+    mov al, 127
+    add al, 1
+
     xor rax, rax
     ret
