@@ -7,6 +7,9 @@ section .data
     word_data   dw 0x1234
 
     numbers     dq 10, 20, 30, 40, 50
+    ; task 4
+    bit_a       db 0x3C
+    bit_b       db 0x0F
 
 section .bss
     ; task 2
@@ -16,6 +19,12 @@ section .bss
     elem2_res       resq 1
     elem3_res       resq 1
     elem5_res       resq 1
+
+    ;task 4
+    and_res     resb 1
+    or_res      resb 1
+    xor_res     resb 1
+    not_res     resb 1
 
 section .text
 global main
@@ -61,7 +70,7 @@ main:
     mov rax, [rbx + 32]
     mov [elem5_res], rax
 
-    ; part 3
+    ; task 3
     mov rax, 25
     sub rax, 25
 
@@ -70,6 +79,24 @@ main:
 
     mov al, 127
     add al, 1
+    xor rax, rax
+
+    ; task 4
+    mov al, [bit_a]
+    and al, [bit_b]
+    mov [and_res], al
+
+    mov al, [bit_a]
+    or  al, [bit_b]
+    mov [or_res], al
+
+    mov al, [bit_a]
+    xor al, [bit_b]
+    mov [xor_res], al
+
+    mov al, [bit_a]
+    not al
+    mov [not_res], al
 
     xor rax, rax
     ret
